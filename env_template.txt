@@ -1,0 +1,149 @@
+# =======================================================
+# EVOLUTION API - CONFIGURAÇÃO DOCKER LOCAL
+# =======================================================
+# IMPORTANTE: Copie este arquivo para .env antes de executar!
+
+# =======================================================
+# CONFIGURAÇÕES DO SERVIDOR
+# =======================================================
+SERVER_TYPE=http
+SERVER_PORT=8080
+SERVER_URL=http://localhost:8080
+
+# Desabilitar docs e manager (optional - deixe false para ter acesso)
+SERVER_DISABLE_DOCS=false
+SERVER_DISABLE_MANAGER=false
+
+# =======================================================
+# CONFIGURAÇÕES DE CORS
+# =======================================================
+CORS_ORIGIN=*
+CORS_METHODS=POST,GET,PUT,DELETE
+CORS_CREDENTIALS=true
+
+# =======================================================
+# CONFIGURAÇÕES DO BANCO DE DADOS
+# =======================================================
+DATABASE_PROVIDER=postgresql
+DATABASE_CONNECTION_URI=postgresql://user:pass@postgres:5432/evolution_db?schema=public
+DATABASE_CONNECTION_CLIENT_NAME=evolution
+
+# Configurações de salvamento de dados
+DATABASE_SAVE_DATA_INSTANCE=true
+DATABASE_SAVE_DATA_NEW_MESSAGE=true
+DATABASE_SAVE_MESSAGE_UPDATE=true
+DATABASE_SAVE_DATA_CONTACTS=true
+DATABASE_SAVE_DATA_CHATS=true
+DATABASE_SAVE_DATA_HISTORIC=true
+DATABASE_SAVE_DATA_LABELS=true
+DATABASE_SAVE_IS_ON_WHATSAPP=true
+DATABASE_SAVE_IS_ON_WHATSAPP_DAYS=7
+
+# =======================================================
+# CONFIGURAÇÕES DE CACHE (REDIS)
+# =======================================================
+CACHE_REDIS_ENABLED=true
+CACHE_REDIS_URI=redis://redis:6379/0
+CACHE_REDIS_PREFIX_KEY=evolution-cache
+CACHE_REDIS_TTL=604800
+CACHE_REDIS_SAVE_INSTANCES=true
+
+# Cache local
+CACHE_LOCAL_ENABLED=false
+CACHE_LOCAL_TTL=86400
+
+# =======================================================
+# CONFIGURAÇÕES DE AUTENTICAÇÃO
+# =======================================================
+AUTHENTICATION_API_KEY=1ca3bb4ae4aef92544a1fdb5fadab9d7e479e48fe643ae6d521fbab11b331d7d
+AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES=false
+
+# =======================================================
+# CONFIGURAÇÕES DE LOG
+# =======================================================
+LOG_LEVEL=ERROR,WARN,DEBUG,INFO,LOG,VERBOSE,DARK,WEBHOOKS,WEBSOCKET
+LOG_COLOR=true
+LOG_BAILEYS=error
+
+# =======================================================
+# CONFIGURAÇÕES DE LINGUAGEM E SESSÃO
+# =======================================================
+LANGUAGE=pt
+CONFIG_SESSION_PHONE_CLIENT=Evolution API
+CONFIG_SESSION_PHONE_NAME=Chrome
+
+# =======================================================
+# CONFIGURAÇÕES DE QRCODE
+# =======================================================
+QRCODE_LIMIT=30
+QRCODE_COLOR=#198754
+
+# =======================================================
+# CONFIGURAÇÕES DE INSTÂNCIA
+# =======================================================
+DEL_INSTANCE=false
+DEL_TEMP_INSTANCES=true
+
+# =======================================================
+# INTEGRATIONS (OPCIONAL - TODAS DESABILITADAS POR PADRÃO)
+# =======================================================
+
+# Webhook Global (opcional)
+WEBHOOK_GLOBAL_ENABLED=false
+WEBHOOK_GLOBAL_URL=
+WEBHOOK_GLOBAL_WEBHOOK_BY_EVENTS=false
+
+# WebSocket
+WEBSOCKET_ENABLED=false
+WEBSOCKET_GLOBAL_EVENTS=false
+
+# Typebot
+TYPEBOT_ENABLED=false
+TYPEBOT_API_VERSION=old
+TYPEBOT_SEND_MEDIA_BASE64=false
+
+# Chatwoot
+CHATWOOT_ENABLED=false
+CHATWOOT_MESSAGE_DELETE=true
+CHATWOOT_MESSAGE_READ=true
+CHATWOOT_BOT_CONTACT=true
+
+# OpenAI
+OPENAI_ENABLED=false
+
+# Dify
+DIFY_ENABLED=false
+
+# N8N
+N8N_ENABLED=false
+
+# EVOAI
+EVOAI_ENABLED=false
+
+# Flowise
+FLOWISE_ENABLED=false
+
+# RabbitMQ
+RABBITMQ_ENABLED=false
+
+# NATS
+NATS_ENABLED=false
+
+# SQS
+SQS_ENABLED=false
+
+# Pusher
+PUSHER_ENABLED=false
+
+# =======================================================
+# WHATSAPP BUSINESS API (OPCIONAL)
+# =======================================================
+WA_BUSINESS_TOKEN_WEBHOOK=evolution
+WA_BUSINESS_URL=https://graph.facebook.com
+WA_BUSINESS_VERSION=v18.0
+WA_BUSINESS_LANGUAGE=pt
+
+# =======================================================
+# ARMAZENAMENTO S3/MINIO (OPCIONAL)
+# =======================================================
+S3_ENABLED=false
